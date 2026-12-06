@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LambuMart - Sign up</title>
+  <link rel="icon" href="img/logo.png" type="image/png">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <main class="auth">
+    <!-- Left: welcome panel -->
+    <section class="auth-visual auth-visual--register" aria-labelledby="welcome-title">
+      <span class="auth-visual__overlay" aria-hidden="true"></span>
+      <div class="auth-visual__content">
+        <h1 id="welcome-title">JOIN LAMBUMART!</h1>
+        <p>Create your account to start shopping</p>
+      </div>
+    </section>
+
+    <!-- Right: sign up panel -->
+    <section class="auth-panel" aria-labelledby="signup-title">
+      <div class="auth-panel__inner">
+        <a class="back-button" href="index.html">&larr; Back to website</a>
+
+        <div class="auth-form-wrap">
+          <h2 id="signup-title" class="auth-title">Create your account</h2>
+
+          <form id="register-form" class="auth-form" novalidate>
+            <div class="field-grid">
+              <div class="field-group">
+                <label for="first-name">First Name</label>
+                <input
+                  class="field"
+                  id="first-name"
+                  name="first-name"
+                  type="text"
+                  placeholder="Enter your first name"
+                  autocomplete="given-name"
+                  aria-describedby="first-name-error"
+                >
+                <p class="field-error" id="first-name-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field-group">
+                <label for="last-name">Last Name</label>
+                <input
+                  class="field"
+                  id="last-name"
+                  name="last-name"
+                  type="text"
+                  placeholder="Enter your last name"
+                  autocomplete="family-name"
+                  aria-describedby="last-name-error"
+                >
+                <p class="field-error" id="last-name-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="email">Email or Mobile Number</label>
+              <input
+                class="field"
+                id="email"
+                name="email"
+                type="text"
+                placeholder="Enter your email or mobile number"
+                autocomplete="username"
+                autocapitalize="none"
+                spellcheck="false"
+                aria-describedby="email-error"
+              >
+              <p class="field-error" id="email-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field-group">
+              <label for="password">Password</label>
+              <div class="password-wrap">
+                <input
+                  class="field"
+                  id="password"
+                  name="password"
+                  type="password"
+                  placeholder="Create a password"
+                  autocomplete="new-password"
+                  aria-describedby="password-error"
+                >
+                <button
+                  class="toggle-password"
+                  type="button"
+                  data-toggle-password
+                  aria-controls="password"
+                  aria-pressed="false"
+                >Show</button>
+              </div>
+              <p class="field-error" id="password-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field-group">
+              <label for="confirm-password">Confirm Password</label>
+              <div class="password-wrap">
+                <input
+                  class="field"
+                  id="confirm-password"
+                  name="confirm-password"
+                  type="password"
+                  placeholder="Re-enter your password"
+                  autocomplete="new-password"
+                  aria-describedby="confirm-error"
+                >
+                <button
+                  class="toggle-password"
+                  type="button"
+                  data-toggle-password
+                  aria-controls="confirm-password"
+                  aria-pressed="false"
+                >Show</button>
+              </div>
+              <p class="field-error" id="confirm-error" aria-live="polite"></p>
+            </div>
+
+            <p class="form-message form-message--error" id="form-error" role="alert" hidden></p>
+            <p class="form-message form-message--success" id="form-success" role="status" hidden></p>
+
+            <button class="btn-login" type="submit" id="register-button">CREATE ACCOUNT</button>
+
+            <p class="signup">
+              Already have an account? <a href="login.html">Log in</a>
+            </p>
+          </form>
+        </div>
+
+        <p class="terms">
+          By clicking continue, you agree to our
+          <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/register.js" defer></script>
+</body>
+</html>

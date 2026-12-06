@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LambuMart - Log out</title>
+  <link rel="icon" href="img/logo.png" type="image/png">
+  <link rel="stylesheet" href="css/auth.css">
+  <script src="js/auth.js"></script>
+</head>
+<body>
+  <main class="auth">
+    <!-- Left: visual panel -->
+    <section class="auth-visual" aria-labelledby="logout-visual-title">
+      <span class="auth-visual__overlay" aria-hidden="true"></span>
+      <div class="auth-visual__content">
+        <h1 id="logout-visual-title">SEE YOU SOON!</h1>
+        <p>Fresh market picks will be waiting for you.</p>
+      </div>
+    </section>
+
+    <!-- Right: logout panel -->
+    <section class="auth-panel" aria-labelledby="logout-title">
+      <div class="auth-panel__inner">
+        <a class="back-button" href="account.html">&larr; Back to account</a>
+
+        <div class="auth-form-wrap">
+          <p class="auth-eyebrow">Account</p>
+          <h2 id="logout-title" class="auth-title">Log out of LambuMart?</h2>
+          <p class="auth-lead">You can sign back in anytime to continue shopping fresh picks from the Lambunao Public Market.</p>
+
+          <div class="logout-card">
+            <div class="logout-avatar" id="logoutAvatar" aria-hidden="true">LM</div>
+            <div class="logout-card-info">
+              <p class="logout-name" id="logoutName">LambuMart Shopper</p>
+              <p class="logout-contact" id="logoutContact">Signed in on this device</p>
+            </div>
+          </div>
+
+          <p class="form-message form-message--success" id="logout-message" role="status" hidden></p>
+
+          <div class="logout-actions">
+            <button class="btn-login" type="button" id="logoutButton">LOG OUT</button>
+            <a class="btn-secondary" href="home.html">Stay signed in</a>
+          </div>
+
+        </div>
+
+        <p class="terms">
+          Need help? <a href="index.html">Go to the home page</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/logout.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-require-auth>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LambuMart | Shop the Market</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <script src="js/auth.js"></script>
+</head>
+<body data-page="shop">
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <button class="menu-toggle" id="menuToggle" type="button"
+              aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
+
+      <a class="brand" href="home.html" aria-label="LambuMart home">
+        <span class="brand-mark">
+          <span class="brand-mark-fallback" aria-hidden="true">LM</span>
+          <img id="brandLogo" src="img/logo.png" alt="" width="69" height="69">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name"><span class="lambu">Lambu</span><span class="mart">Mart</span></span>
+          <span class="brand-tagline">Fresh Groceries, Closer to You</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <button class="notification-button" id="notificationButton" type="button"
+                aria-label="Messages, 1 unread notification"
+                aria-expanded="false" aria-controls="notificationPanel">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="m4 7 8 6 8-6"></path>
+          </svg>
+          <span class="notification-badge" id="notificationBadge">1</span>
+        </button>
+
+        <div class="notification-panel" id="notificationPanel" hidden>
+          <p class="notification-title">Messages</p>
+          <div class="notification-item">
+            <span class="notification-dot" aria-hidden="true"></span>
+            <div>
+              <p>Welcome to LambuMart!</p>
+              <span>Fresh grocery updates will appear here.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <div class="page-layout">
+
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <nav class="sidebar-nav">
+        <a class="nav-item" href="home.html" data-page="home">Home</a>
+        <a class="nav-item active" href="shop.html" data-page="shop" aria-current="page">Shop</a>
+        <a class="nav-item cart-nav" href="cart.html" data-page="cart">
+          <span>Cart</span>
+          <span class="cart-count" id="cartCount" aria-live="polite" aria-label="0 items in cart">0</span>
+        </a>
+        <a class="nav-item" href="order.html" data-page="order">Order</a>
+        <a class="nav-item" href="account.html" data-page="account">Account</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+
+      <section class="shop-hero" aria-labelledby="shopTitle">
+        <p class="shop-hero-eyebrow">Lambunao Public Market</p>
+        <h1 id="shopTitle">Shop the market</h1>
+        <p class="shop-hero-sub">
+          Fresh picks from the vendors you trust. Search the stalls, filter by aisle,
+          and fill your basket — we'll bring it to your door.
+        </p>
+
+        <form class="shop-search" id="shopSearchForm" role="search">
+          <label class="sr-only" for="shopSearch">Search products</label>
+          <svg class="shop-search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m16.5 16.5 4 4"></path>
+          </svg>
+          <input id="shopSearch" name="q" type="search"
+                 placeholder="Search rice, fish, fruit..."
+                 autocomplete="off" autocapitalize="none" spellcheck="false">
+        </form>
+      </section>
+
+      <section class="shop-results" aria-labelledby="shopResultsTitle">
+        <h2 id="shopResultsTitle" class="sr-only">Market products</h2>
+
+        <div class="shop-toolbar">
+          <div class="chips" id="categoryChips" role="group" aria-label="Filter by category">
+            <button class="chip is-active" type="button" data-category="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-category="Fruits &amp; Vegetables" aria-pressed="false">Fruits &amp; Vegetables</button>
+            <button class="chip" type="button" data-category="Fish &amp; Seafood" aria-pressed="false">Fish &amp; Seafood</button>
+            <button class="chip" type="button" data-category="Meat &amp; Poultry" aria-pressed="false">Meat &amp; Poultry</button>
+            <button class="chip" type="button" data-category="Rice &amp; Pantry" aria-pressed="false">Rice &amp; Pantry</button>
+            <button class="chip" type="button" data-category="Beverages &amp; Snacks" aria-pressed="false">Beverages &amp; Snacks</button>
+          </div>
+          
+
+          <div class="shop-sort">
+            <label for="sortSelect">Sort by</label>
+            <select id="sortSelect">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name A-Z</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="results-count" id="resultsCount" aria-live="polite"></p>
+
+        <div class="product-grid" id="shopGrid"></div>
+
+        <div class="shop-empty" id="shopEmpty" hidden>
+          <h2>No products found</h2>
+          <p>Try a different search word or choose another aisle.</p>
+          <button class="shop-empty-clear" id="clearFilters" type="button">Clear filters</button>
+        </div>
+      </section>
+
+      <footer class="home-footer">
+        <span>&copy; <span data-year>2026</span> LambuMart &middot; Lambunao Public Market</span>
+        <span class="home-footer-links">
+          <a href="#">Terms</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="#">Privacy</a>
+        </span>
+      </footer>
+
+    </main>
+  </div>
+
+  <button class="sidebar-backdrop" id="sidebarBackdrop" type="button"
+          aria-label="Close navigation menu" tabindex="-1"></button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/catalog.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/shop.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-require-auth>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LambuMart | Your Orders</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="stylesheet" href="css/home.css">
+  <script src="js/auth.js"></script>
+</head>
+<body data-page="order">
+
+  <!-- ============================= HEADER ============================= -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <button class="menu-toggle" id="menuToggle" type="button"
+              aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
+
+      <a class="brand" href="home.html" aria-label="LambuMart home">
+        <span class="brand-mark">
+          <span class="brand-mark-fallback" aria-hidden="true">LM</span>
+          <img id="brandLogo" src="img/logo.png" alt="" width="69" height="69">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name"><span class="lambu">Lambu</span><span class="mart">Mart</span></span>
+          <span class="brand-tagline">Fresh Groceries, Closer to You</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <button class="notification-button" id="notificationButton" type="button"
+                aria-label="Messages, 1 unread notification"
+                aria-expanded="false" aria-controls="notificationPanel">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="m4 7 8 6 8-6"></path>
+          </svg>
+          <span class="notification-badge" id="notificationBadge">1</span>
+        </button>
+
+        <div class="notification-panel" id="notificationPanel" hidden>
+          <p class="notification-title">Messages</p>
+          <div class="notification-item">
+            <span class="notification-dot" aria-hidden="true"></span>
+            <div>
+              <p>Welcome to LambuMart!</p>
+              <span>Fresh grocery updates will appear here.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ====================== SIDEBAR + MAIN CONTENT ==================== -->
+  <div class="page-layout">
+
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <nav class="sidebar-nav">
+        <a class="nav-item" href="home.html" data-page="home">Home</a>
+        <a class="nav-item" href="shop.html" data-page="shop">Shop</a>
+        <a class="nav-item cart-nav" href="cart.html" data-page="cart">
+          <span>Cart</span>
+          <span class="cart-count" id="cartCount" aria-live="polite" aria-label="0 items in cart">0</span>
+        </a>
+        <a class="nav-item active" href="order.html" data-page="order" aria-current="page">Order</a>
+        <a class="nav-item" href="account.html" data-page="account">Account</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+
+      <!-- =========================== ORDER HERO ======================== -->
+      <section class="cart-hero" aria-labelledby="orderTitle">
+        <p class="shop-hero-eyebrow">Your orders</p>
+        <h1 id="orderTitle">Orders</h1>
+        <p class="shop-hero-sub">Track the market picks you’ve ordered. Fresh from Lambunao, on the way to you.</p>
+      </section>
+
+      <!-- ========================= ORDER CONTENT ======================= -->
+      <section class="orders-section" aria-label="Your orders">
+        <div class="orders-list" id="ordersList" aria-live="polite">
+          <!-- Orders rendered by js/order.js -->
+        </div>
+
+        <div class="cart-empty" id="ordersEmpty" hidden>
+          <div class="cart-empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"></path>
+              <rect x="3" y="7" width="18" height="14" rx="2"></rect>
+              <path d="M16 11a4 4 0 0 1-8 0"></path>
+            </svg>
+          </div>
+          <h2>No orders yet</h2>
+          <p>When you place an order, it will show up here so you can track it.</p>
+          <a class="cart-shop-link" href="shop.html">Start shopping</a>
+        </div>
+      </section>
+
+      <!-- ============================ FOOTER ========================== -->
+      <footer class="home-footer">
+        <span>&copy; <span data-year>2026</span> LambuMart &middot; Lambunao Public Market</span>
+        <span class="home-footer-links">
+          <a href="#">Terms</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="#">Privacy</a>
+        </span>
+      </footer>
+
+    </main>
+  </div>
+
+  <button class="sidebar-backdrop" id="sidebarBackdrop" type="button"
+          aria-label="Close navigation menu" tabindex="-1"></button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/catalog.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/order.js" defer></script>
+</body>
+</html>
